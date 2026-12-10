@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #060809;
+    color: #edeeef;
+    overflow-x: hidden;
+  }
+
+  input,
+  select,
+  textarea {
+    color-scheme: dark;
+  }
+}
+
+/* Custom dark thin scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060809;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #303a3d;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2c4348;
+}
+
+/* Light Street Map container inside dark NagarSetu UI */
+.leaflet-container {
+  z-index: 10 !important;
+  background-color: #e2e8f0 !important;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.leaflet-pane {
+  z-index: 10 !important;
+}
+
+.leaflet-top,
+.leaflet-bottom {
+  z-index: 20 !important;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background-color: #172124 !important;
+  color: #edeeef !important;
+  border: 1px solid #303a3d !important;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25) !important;
+}
+
+.leaflet-popup-close-button {
+  color: #a5a8a9 !important;
+}
+
+.leaflet-popup-close-button:hover {
+  color: #edeeef !important;
+}
+
+.leaflet-bar a {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: #cbd5e1 !important;
+}
+
+.leaflet-bar a:hover {
+  background-color: #f1f5f9 !important;
+  color: #0f766e !important;
+}
+
+.leaflet-control-attribution {
+  background-color: rgba(255, 255, 255, 0.88) !important;
+  color: #334155 !important;
+  border-top: 1px solid #cbd5e1;
+  border-left: 1px solid #cbd5e1;
+}
+
+.leaflet-control-attribution a {
+  color: #0284c7 !important;
+}

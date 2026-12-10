@@ -89,9 +89,12 @@ Nagarsetu/
 │   ├── package.json
 │   └── server.js
 ├── .gitignore
+├── ARCHITECTURE.md                 # System diagrams, RBAC boundaries, and ER schema
 ├── package.json                    # Root monorepo scripts (concurrently)
 └── README.md
 ```
+
+> See [`ARCHITECTURE.md`](./ARCHITECTURE.md) for Mermaid diagrams covering the full system topology, RBAC boundaries, complaint state lifecycle, and MongoDB ER schema.
 
 ---
 

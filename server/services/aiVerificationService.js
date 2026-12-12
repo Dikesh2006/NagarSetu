@@ -44,12 +44,12 @@ const parseJsonSafe = (rawText = '') => {
   return JSON.parse(match ? match[0] : cleaned);
 };
 
-const callGeminiVision = async ({ base64, mimeType, category, title, description }) => {
+const callGeminiVisionOnce = async ({ modelName, base64, mimeType, category, title, description }) => {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), env.ai.timeoutMs);
 
   try {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${env.ai.geminiModel}:generateContent?key=${encodeURIComponent(
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(
       env.ai.geminiApiKey
     )}`;
 
@@ -77,21 +77,51 @@ const callGeminiVision = async ({ base64, mimeType, category, title, description
         ],
         generationConfig: {
           temperature: 0.1,
-          maxOutputTokens: 400,
+          maxOutputTokens: 1024,
+          responseMimeType: 'application/json',
         },
       }),
     });
 
     if (!res.ok) {
-      throw new Error(`Gemini API HTTP ${res.status}`);
+      const err = new Error(`Gemini API HTTP ${res.status}`);
+      err.httpStatus = res.status;
+      throw err;
     }
 
     const data = await res.json();
-    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-    const parsed = parseJsonSafe(text);
-    return normalizeVisionOutput(parsed, 'live_ai', env.ai.geminiModel);
+    const parts = data?.candidates?.[0]?.content?.parts || [];
+    const textPart = parts.find((p) => typeof p?.text === 'string' && !p.thought) || parts[0];
+    const parsed = parseJsonSafe(textPart?.text || '');
+    return normalizeVisionOutput(parsed, 'live_ai', modelName);
   } finally {
     clearTimeout(timer);
+  }
+};
+
+const callGeminiVision = async ({ base64, mimeType, category, title, description }) => {
+  const preferredModel = env.ai.geminiModel || 'gemini-3.5-flash-lite';
+  try {
+    return await callGeminiVisionOnce({
+      modelName: preferredModel,
+      base64,
+      mimeType,
+      category,
+      title,
+      description,
+    });
+  } catch (err) {
+    if (err.httpStatus === 404 && preferredModel !== 'gemini-3.5-flash-lite') {
+      return callGeminiVisionOnce({
+        modelName: 'gemini-3.5-flash-lite',
+        base64,
+        mimeType,
+        category,
+        title,
+        description,
+      });
+    }
+    throw err;
   }
 };
 

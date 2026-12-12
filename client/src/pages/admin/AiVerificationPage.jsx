@@ -361,7 +361,7 @@ export default function AiVerificationPage() {
                         </div>
                       ) : (
                         <div className="h-36 rounded-lg border border-dashed border-[#303A3D] bg-[#101719] flex items-center justify-center text-xs text-[#A5A8A9] p-4 text-center">
-                          Seeded sample without photo attachment
+                          No photo evidence attached
                         </div>
                       )}
                     </div>

@@ -156,12 +156,12 @@ Create `client/.env` from `client/.env.example`:
 cp client/.env.example client/.env
 ```
 
-### 3. Seed Sample Bhopal Data (Optional for Local Development)
+### 3. Initialize Core Departments & Admin Setup
 Make sure `ADMIN_EMAIL` and `ADMIN_PASSWORD` are set in `server/.env`, then run:
 ```bash
 npm run seed
 ```
-This populates the 6 municipal departments, sample Bhopal officer & citizen records, and 16 realistic Bhopal civic complaints across all lifecycle stages. *(Do not run seed scripts against production databases.)*
+This initializes the 6 municipal departments (`PWD`, `SAN`, `WSD`, `ELC`, `DRN`, `PID`), default routing settings, and your `.env` Admin account cleanly without inserting demo citizen reports or dummy users. Core defaults are also bootstrapped automatically on server startup.
 
 ### 4. Start Development Servers
 ```bash

@@ -63,83 +63,150 @@ export default function CitizensPage() {
         ) : citizens.length === 0 ? (
           <EmptyState icon={Users} title="No citizens found" />
         ) : (
-          <div className="bg-[#172124] rounded-xl border border-[#303A3D] overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="bg-[#101719] border-b border-[#303A3D] text-[10px] font-mono uppercase tracking-wider text-[#A5A8A9]">
-                    <th className="py-3.5 px-5">Citizen</th>
-                    <th className="py-3.5 px-4">Phone</th>
-                    <th className="py-3.5 px-4">Ward / Address</th>
-                    <th className="py-3.5 px-4">Reports</th>
-                    <th className="py-3.5 px-4">Resolved</th>
-                    <th className="py-3.5 px-4">Joined</th>
-                    <th className="py-3.5 px-4">Status</th>
-                    <th className="py-3.5 px-5 text-right">Action</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#303A3D]/60 text-sm">
-                  {citizens.map((c) => (
-                    <tr key={c._id} className="hover:bg-[#101719]/60">
-                      <td className="py-3.5 px-5">
-                        <p className="font-semibold text-[#EDEEEF]">{c.name}</p>
-                        <p className="text-xs text-[#A5A8A9]">{c.email}</p>
-                      </td>
-                      <td className="py-3.5 px-4 text-xs font-mono text-[#A5A8A9]">
-                        {c.phone || '—'}
-                      </td>
-                      <td className="py-3.5 px-4 text-xs text-[#A5A8A9] max-w-xs truncate">
-                        {c.ward || c.address || 'Bhopal'}
-                      </td>
-                      <td className="py-3.5 px-4 font-mono font-bold text-[#EDEEEF]">
-                        {c.stats?.total || 0}
-                      </td>
-                      <td className="py-3.5 px-4 font-mono font-bold text-[#23B4AC]">
-                        {c.stats?.resolved || 0}
-                      </td>
-                      <td className="py-3.5 px-4 text-xs font-mono text-[#A5A8A9]">
-                        {formatDate(c.createdAt)}
-                      </td>
-                      <td className="py-3.5 px-4">
-                        <span
-                          className={`px-2 py-0.5 rounded text-[10px] font-mono uppercase font-semibold border ${
-                            c.isActive
-                              ? 'bg-[#122D2B] text-[#23B4AC] border-[#23B4AC]/40'
-                              : 'bg-[#2E1A1E] text-[#F87171] border-[#F87171]/40'
-                          }`}
-                        >
-                          {c.isActive ? 'Active' : 'Suspended'}
-                        </span>
-                      </td>
-                      <td className="py-3.5 px-5 text-right">
-                        <button
-                          type="button"
-                          onClick={() => handleToggle(c._id)}
-                          className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold border ${
-                            c.isActive
-                              ? 'border-[#F87171]/40 text-[#F87171] hover:bg-[#2E1A1E]'
-                              : 'border-[#23B4AC]/40 text-[#23B4AC] hover:bg-[#193538]'
-                          }`}
-                        >
-                          {c.isActive ? (
-                            <>
-                              <Ban className="w-3.5 h-3.5" />
-                              Suspend
-                            </>
-                          ) : (
-                            <>
-                              <ShieldCheck className="w-3.5 h-3.5" />
-                              Activate
-                            </>
-                          )}
-                        </button>
-                      </td>
+          <>
+            <div className="hidden md:block bg-[#172124] rounded-xl border border-[#303A3D] overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="bg-[#101719] border-b border-[#303A3D] text-[10px] font-mono uppercase tracking-wider text-[#A5A8A9]">
+                      <th className="py-3.5 px-5">Citizen</th>
+                      <th className="py-3.5 px-4">Phone</th>
+                      <th className="py-3.5 px-4">Ward / Address</th>
+                      <th className="py-3.5 px-4">Reports</th>
+                      <th className="py-3.5 px-4">Resolved</th>
+                      <th className="py-3.5 px-4">Joined</th>
+                      <th className="py-3.5 px-4">Status</th>
+                      <th className="py-3.5 px-5 text-right">Action</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody className="divide-y divide-[#303A3D]/60 text-sm">
+                    {citizens.map((c) => (
+                      <tr key={c._id} className="hover:bg-[#101719]/60">
+                        <td className="py-3.5 px-5">
+                          <p className="font-semibold text-[#EDEEEF]">{c.name}</p>
+                          <p className="text-xs text-[#A5A8A9]">{c.email}</p>
+                        </td>
+                        <td className="py-3.5 px-4 text-xs font-mono text-[#A5A8A9]">
+                          {c.phone || '—'}
+                        </td>
+                        <td className="py-3.5 px-4 text-xs text-[#A5A8A9] max-w-xs truncate">
+                          {c.ward || c.address || 'Bhopal'}
+                        </td>
+                        <td className="py-3.5 px-4 font-mono font-bold text-[#EDEEEF]">
+                          {c.stats?.total || 0}
+                        </td>
+                        <td className="py-3.5 px-4 font-mono font-bold text-[#23B4AC]">
+                          {c.stats?.resolved || 0}
+                        </td>
+                        <td className="py-3.5 px-4 text-xs font-mono text-[#A5A8A9]">
+                          {formatDate(c.createdAt)}
+                        </td>
+                        <td className="py-3.5 px-4">
+                          <span
+                            className={`px-2 py-0.5 rounded text-[10px] font-mono uppercase font-semibold border ${
+                              c.isActive
+                                ? 'bg-[#122D2B] text-[#23B4AC] border-[#23B4AC]/40'
+                                : 'bg-[#2E1A1E] text-[#F87171] border-[#F87171]/40'
+                            }`}
+                          >
+                            {c.isActive ? 'Active' : 'Suspended'}
+                          </span>
+                        </td>
+                        <td className="py-3.5 px-5 text-right">
+                          <button
+                            type="button"
+                            onClick={() => handleToggle(c._id)}
+                            className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold border ${
+                              c.isActive
+                                ? 'border-[#F87171]/40 text-[#F87171] hover:bg-[#2E1A1E]'
+                                : 'border-[#23B4AC]/40 text-[#23B4AC] hover:bg-[#193538]'
+                            }`}
+                          >
+                            {c.isActive ? (
+                              <>
+                                <Ban className="w-3.5 h-3.5" />
+                                Suspend
+                              </>
+                            ) : (
+                              <>
+                                <ShieldCheck className="w-3.5 h-3.5" />
+                                Activate
+                              </>
+                            )}
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
-          </div>
+
+            <div className="md:hidden space-y-3">
+              {citizens.map((c) => (
+                <div
+                  key={c._id}
+                  className="bg-[#172124] rounded-xl border border-[#303A3D] p-4 space-y-3"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="font-semibold text-[#EDEEEF] truncate">{c.name}</p>
+                      <p className="text-xs text-[#A5A8A9] truncate">{c.email}</p>
+                    </div>
+                    <span
+                      className={`px-2 py-0.5 rounded text-[10px] font-mono uppercase font-semibold border shrink-0 ${
+                        c.isActive
+                          ? 'bg-[#122D2B] text-[#23B4AC] border-[#23B4AC]/40'
+                          : 'bg-[#2E1A1E] text-[#F87171] border-[#F87171]/40'
+                      }`}
+                    >
+                      {c.isActive ? 'Active' : 'Suspended'}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-3 gap-2 text-xs font-mono bg-[#101719] rounded-lg p-2.5 border border-[#303A3D]/60">
+                    <div>
+                      <p className="text-[10px] text-[#A5A8A9]">REPORTS</p>
+                      <p className="font-bold text-[#EDEEEF]">{c.stats?.total || 0}</p>
+                    </div>
+                    <div>
+                      <p className="text-[10px] text-[#A5A8A9]">RESOLVED</p>
+                      <p className="font-bold text-[#23B4AC]">{c.stats?.resolved || 0}</p>
+                    </div>
+                    <div>
+                      <p className="text-[10px] text-[#A5A8A9]">WARD</p>
+                      <p className="text-[#EDEEEF] truncate">{c.ward || 'Bhopal'}</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 pt-1">
+                    <span className="text-[11px] font-mono text-[#A5A8A9]">
+                      Joined {formatDate(c.createdAt)}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => handleToggle(c._id)}
+                      className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold border ${
+                        c.isActive
+                          ? 'border-[#F87171]/40 text-[#F87171]'
+                          : 'border-[#23B4AC]/40 text-[#23B4AC]'
+                      }`}
+                    >
+                      {c.isActive ? (
+                        <>
+                          <Ban className="w-3.5 h-3.5" />
+                          Suspend
+                        </>
+                      ) : (
+                        <>
+                          <ShieldCheck className="w-3.5 h-3.5" />
+                          Activate
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </>
         )}
       </div>
     </DashboardLayout>

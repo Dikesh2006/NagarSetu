@@ -173,13 +173,13 @@ export default function AnalyticsPage() {
         <LoadingSpinner fullPage label="Compiling municipal telemetry..." />
       ) : (
         <div className="space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-4 bg-[#172124] p-4 rounded-xl border border-[#303A3D]">
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="inline-flex bg-[#101719] p-1 rounded-lg border border-[#303A3D]">
+          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 bg-[#172124] p-4 rounded-xl border border-[#303A3D]">
+            <div className="flex flex-col sm:flex-row flex-wrap sm:items-center gap-3">
+              <div className="inline-flex w-full sm:w-auto bg-[#101719] p-1 rounded-lg border border-[#303A3D]">
                 <button
                   type="button"
                   onClick={() => setTrendMode('monthly')}
-                  className={`px-3.5 py-1.5 rounded-md text-xs font-semibold ${
+                  className={`flex-1 sm:flex-none px-3.5 py-1.5 rounded-md text-xs font-semibold ${
                     trendMode === 'monthly' ? 'bg-[#23B4AC] text-[#060809]' : 'text-[#A5A8A9]'
                   }`}
                 >
@@ -188,7 +188,7 @@ export default function AnalyticsPage() {
                 <button
                   type="button"
                   onClick={() => setTrendMode('daily')}
-                  className={`px-3.5 py-1.5 rounded-md text-xs font-semibold ${
+                  className={`flex-1 sm:flex-none px-3.5 py-1.5 rounded-md text-xs font-semibold ${
                     trendMode === 'daily' ? 'bg-[#23B4AC] text-[#060809]' : 'text-[#A5A8A9]'
                   }`}
                 >
@@ -196,14 +196,14 @@ export default function AnalyticsPage() {
                 </button>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2">
-                <Calendar className="w-4 h-4 text-[#23B4AC]" />
+              <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                <Calendar className="w-4 h-4 text-[#23B4AC] shrink-0" />
                 <input
                   type="date"
                   aria-label="Start Date"
                   value={startDate}
                   onChange={(e) => setStartDate(e.target.value)}
-                  className="px-2.5 py-1.5 rounded-lg bg-[#101719] border border-[#303A3D] text-xs text-[#EDEEEF] focus:outline-none focus:border-[#23B4AC]"
+                  className="flex-1 sm:flex-none min-w-0 px-2.5 py-1.5 rounded-lg bg-[#101719] border border-[#303A3D] text-xs text-[#EDEEEF] focus:outline-none focus:border-[#23B4AC]"
                 />
                 <span className="text-xs text-[#A5A8A9]">to</span>
                 <input
@@ -211,7 +211,7 @@ export default function AnalyticsPage() {
                   aria-label="End Date"
                   value={endDate}
                   onChange={(e) => setEndDate(e.target.value)}
-                  className="px-2.5 py-1.5 rounded-lg bg-[#101719] border border-[#303A3D] text-xs text-[#EDEEEF] focus:outline-none focus:border-[#23B4AC]"
+                  className="flex-1 sm:flex-none min-w-0 px-2.5 py-1.5 rounded-lg bg-[#101719] border border-[#303A3D] text-xs text-[#EDEEEF] focus:outline-none focus:border-[#23B4AC]"
                 />
                 {(startDate || endDate) && (
                   <button
@@ -233,7 +233,7 @@ export default function AnalyticsPage() {
               <button
                 type="button"
                 onClick={handleDownloadCSV}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#23B4AC] hover:bg-[#1D9B94] text-[#060809] text-xs font-semibold"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[#23B4AC] hover:bg-[#1D9B94] text-[#060809] text-xs font-semibold"
               >
                 <Download className="w-4 h-4" />
                 Download CSV
@@ -241,7 +241,7 @@ export default function AnalyticsPage() {
               <button
                 type="button"
                 onClick={handleDownloadPDF}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#2C2617] hover:bg-[#3A321E] border border-[#C9A146]/45 text-[#C9A146] text-xs font-semibold"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[#2C2617] hover:bg-[#3A321E] border border-[#C9A146]/45 text-[#C9A146] text-xs font-semibold"
               >
                 <FileText className="w-4 h-4" />
                 Download PDF

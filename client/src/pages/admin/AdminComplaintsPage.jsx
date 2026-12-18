@@ -463,7 +463,7 @@ export default function AdminComplaintsPage() {
             </div>
 
             {pagination.pages > 1 && (
-              <div className="flex items-center justify-between text-xs font-mono text-[#A5A8A9] pt-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[#A5A8A9] pt-2">
                 <span>
                   PAGE {pagination.page} OF {pagination.pages} ({pagination.total} TOTAL)
                 </span>

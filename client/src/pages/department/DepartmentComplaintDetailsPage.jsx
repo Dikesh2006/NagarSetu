@@ -308,7 +308,7 @@ export default function DepartmentComplaintDetailsPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Left Column: Details, Citizen Photos, Progress History, Timeline */}
-            <div className="lg:col-span-7 space-y-6">
+            <div className="lg:col-span-7 min-w-0 space-y-6">
               <div className="bg-[#172124] rounded-xl border border-[#303A3D] p-6 space-y-4">
                 <div className="flex flex-wrap items-center gap-2 text-xs text-[#A5A8A9]">
                   <span className="px-2.5 py-0.5 rounded bg-[#101719] border border-[#303A3D] text-[#EDEEEF] font-medium">
@@ -442,7 +442,7 @@ export default function DepartmentComplaintDetailsPage() {
             </div>
 
             {/* Right Column: Normal Map + AI Summary + Department Execution Controls */}
-            <div className="lg:col-span-5 space-y-6">
+            <div className="lg:col-span-5 min-w-0 space-y-6">
               {/* Normal Light-Colored OpenStreetMap */}
               <div className="bg-[#172124] rounded-xl border border-[#303A3D] p-5 space-y-3">
                 <h3 className="text-xs font-mono uppercase tracking-wider text-[#A5A8A9] flex items-center gap-1.5">

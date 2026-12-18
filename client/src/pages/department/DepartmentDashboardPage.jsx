@@ -201,68 +201,103 @@ export default function DepartmentDashboardPage() {
                 />
               </div>
             ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
-                  <thead>
-                    <tr className="border-b border-[#303A3D] text-[10px] font-mono uppercase tracking-wider text-[#A5A8A9]">
-                      <th className="py-3 px-4">ID</th>
-                      <th className="py-3 px-4">Issue</th>
-                      <th className="py-3 px-4">Location</th>
-                      <th className="py-3 px-4">Priority</th>
-                      <th className="py-3 px-4">Acceptance</th>
-                      <th className="py-3 px-4">Status</th>
-                      <th className="py-3 px-4">Assigned At</th>
-                      <th className="py-3 px-4 text-right">Action</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[#303A3D]/60 text-sm">
-                    {recentComplaints.map((c) => {
-                      const accKey = c.departmentAcceptance?.status || 'pending_acceptance';
-                      const acc = ACCEPTANCE_META[accKey] || ACCEPTANCE_META.pending_acceptance;
-                      return (
-                        <tr key={c._id} className="hover:bg-[#101719]/60">
-                          <td className="py-3 px-4 font-mono text-xs text-[#23B4AC] font-semibold whitespace-nowrap">
+              <>
+                <div className="hidden md:block overflow-x-auto">
+                  <table className="w-full text-left border-collapse">
+                    <thead>
+                      <tr className="border-b border-[#303A3D] text-[10px] font-mono uppercase tracking-wider text-[#A5A8A9]">
+                        <th className="py-3 px-4">ID</th>
+                        <th className="py-3 px-4">Issue</th>
+                        <th className="py-3 px-4">Location</th>
+                        <th className="py-3 px-4">Priority</th>
+                        <th className="py-3 px-4">Acceptance</th>
+                        <th className="py-3 px-4">Status</th>
+                        <th className="py-3 px-4">Assigned At</th>
+                        <th className="py-3 px-4 text-right">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#303A3D]/60 text-sm">
+                      {recentComplaints.map((c) => {
+                        const accKey = c.departmentAcceptance?.status || 'pending_acceptance';
+                        const acc = ACCEPTANCE_META[accKey] || ACCEPTANCE_META.pending_acceptance;
+                        return (
+                          <tr key={c._id} className="hover:bg-[#101719]/60">
+                            <td className="py-3 px-4 font-mono text-xs text-[#23B4AC] font-semibold whitespace-nowrap">
+                              {c.complaintId}
+                            </td>
+                            <td className="py-3 px-4">
+                              <p className="font-medium text-[#EDEEEF] line-clamp-1 max-w-xs">
+                                {c.title}
+                              </p>
+                              <p className="text-[11px] text-[#A5A8A9]">{c.category}</p>
+                            </td>
+                            <td className="py-3 px-4 text-xs text-[#A5A8A9]">
+                              {c.location?.area || 'Bhopal'}
+                            </td>
+                            <td className="py-3 px-4">
+                              <PriorityBadge priority={c.priority} />
+                            </td>
+                            <td className="py-3 px-4">
+                              <span
+                                className={`inline-flex px-2 py-0.5 rounded border text-[11px] font-medium whitespace-nowrap ${acc.badgeClass}`}
+                              >
+                                {acc.label}
+                              </span>
+                            </td>
+                            <td className="py-3 px-4">
+                              <StatusBadge status={c.status} />
+                            </td>
+                            <td className="py-3 px-4 font-mono text-xs text-[#A5A8A9] whitespace-nowrap">
+                              {formatDateTime(c.assignedAt || c.createdAt)}
+                            </td>
+                            <td className="py-3 px-4 text-right whitespace-nowrap">
+                              <Link
+                                to={`/department/complaints/${c._id}`}
+                                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#23B4AC] hover:bg-[#1D9B94] text-[#060809] text-xs font-semibold"
+                              >
+                                Open
+                              </Link>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+
+                <div className="md:hidden divide-y divide-[#303A3D]/60">
+                  {recentComplaints.map((c) => {
+                    const accKey = c.departmentAcceptance?.status || 'pending_acceptance';
+                    const acc = ACCEPTANCE_META[accKey] || ACCEPTANCE_META.pending_acceptance;
+                    return (
+                      <Link
+                        key={c._id}
+                        to={`/department/complaints/${c._id}`}
+                        className="block p-4 space-y-2.5 hover:bg-[#101719]/60"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="font-mono text-xs font-bold text-[#23B4AC]">
                             {c.complaintId}
-                          </td>
-                          <td className="py-3 px-4">
-                            <p className="font-medium text-[#EDEEEF] line-clamp-1 max-w-xs">
-                              {c.title}
-                            </p>
-                            <p className="text-[11px] text-[#A5A8A9]">{c.category}</p>
-                          </td>
-                          <td className="py-3 px-4 text-xs text-[#A5A8A9]">
-                            {c.location?.area || 'Bhopal'}
-                          </td>
-                          <td className="py-3 px-4">
+                          </span>
+                          <div className="flex flex-wrap items-center gap-1.5">
                             <PriorityBadge priority={c.priority} />
-                          </td>
-                          <td className="py-3 px-4">
-                            <span
-                              className={`inline-flex px-2 py-0.5 rounded border text-[11px] font-medium whitespace-nowrap ${acc.badgeClass}`}
-                            >
-                              {acc.label}
-                            </span>
-                          </td>
-                          <td className="py-3 px-4">
                             <StatusBadge status={c.status} />
-                          </td>
-                          <td className="py-3 px-4 font-mono text-xs text-[#A5A8A9] whitespace-nowrap">
-                            {formatDateTime(c.assignedAt || c.createdAt)}
-                          </td>
-                          <td className="py-3 px-4 text-right whitespace-nowrap">
-                            <Link
-                              to={`/department/complaints/${c._id}`}
-                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#23B4AC] hover:bg-[#1D9B94] text-[#060809] text-xs font-semibold"
-                            >
-                              Open
-                            </Link>
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
+                          </div>
+                        </div>
+                        <p className="text-sm font-semibold text-[#EDEEEF] line-clamp-1">
+                          {c.title}
+                        </p>
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#A5A8A9]">
+                          <span>{c.location?.area || 'Bhopal'}</span>
+                          <span className={`inline-flex px-2 py-0.5 rounded border text-[10px] font-medium ${acc.badgeClass}`}>
+                            {acc.label}
+                          </span>
+                        </div>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </>
             )}
           </div>
         </div>

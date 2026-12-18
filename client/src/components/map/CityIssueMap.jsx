@@ -150,14 +150,14 @@ export default function CityIssueMap({
 
         {autoLocateUser && userGps && <AutoCenterOnUser userGps={userGps} />}
 
-        {/* Floating Top-Right Map Controls */}
-        <div className="leaflet-top leaflet-right p-3 pointer-events-none">
-          <div className="pointer-events-auto flex flex-wrap items-center justify-end gap-2">
+        {/* Floating Top-Right Map Controls (keeps left zoom controls clear on 320px screens) */}
+        <div className="leaflet-top leaflet-right p-2 sm:p-3 pointer-events-none max-w-[calc(100%-52px)]">
+          <div className="pointer-events-auto flex flex-wrap items-center justify-end gap-1.5 sm:gap-2">
             {showFloatingFilters && (
               <select
                 value={quickCategory}
                 onChange={(e) => setQuickCategory(e.target.value)}
-                className="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-xs text-slate-800 shadow-sm focus:outline-none focus:border-teal-600"
+                className="max-w-[130px] sm:max-w-none truncate px-2 sm:px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-[11px] sm:text-xs text-slate-800 shadow-sm focus:outline-none focus:border-teal-600"
               >
                 <option value="all">All Categories</option>
                 {CATEGORIES.map((c) => (
@@ -295,7 +295,7 @@ export default function CityIssueMap({
       </MapContainer>
 
       {/* Bottom-Left Compact Light Legend */}
-      <div className="absolute bottom-3 left-3 z-[30] bg-white/95 border border-slate-300 rounded-lg px-3 py-1.5 shadow-sm flex flex-wrap items-center gap-3 text-[11px] font-medium text-slate-800">
+      <div className="absolute bottom-6 sm:bottom-3 left-2 sm:left-3 z-[30] max-w-[calc(100%-1rem)] bg-white/95 border border-slate-300 rounded-lg px-2.5 py-1 sm:px-3 sm:py-1.5 shadow-sm flex flex-wrap items-center gap-x-2.5 gap-y-1 sm:gap-3 text-[10px] sm:text-[11px] font-medium text-slate-800">
         {Object.entries(PRIORITY_META).map(([key, meta]) => (
           <span key={key} className="inline-flex items-center gap-1.5">
             <span

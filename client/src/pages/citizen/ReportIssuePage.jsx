@@ -661,10 +661,10 @@ export default function ReportIssuePage() {
       subtitle="Live street map, automatic GPS lock, and camera-only site verification"
     >
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-7 order-2 lg:order-1 space-y-6">
+        <div className="lg:col-span-7 min-w-0 order-2 lg:order-1 space-y-6">
         {/* Stepper */}
-        <div className="bg-[#101719] rounded-xl border border-[#303A3D] p-4">
-          <div className="grid grid-cols-4 gap-2 sm:gap-4">
+        <div className="bg-[#101719] rounded-xl border border-[#303A3D] p-3.5 sm:p-4">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4">
             {STEPS.map((s) => {
               const active = step === s.id;
               const completed = step > s.id;
@@ -1482,7 +1482,7 @@ export default function ReportIssuePage() {
         </div>
 
         {/* ALWAYS-VISIBLE LIVE STREET MAP PANEL */}
-        <aside className="lg:col-span-5 order-1 lg:order-2 lg:sticky lg:top-24 bg-[#172124] rounded-xl border border-[#303A3D] p-4 space-y-3">
+        <aside className="lg:col-span-5 min-w-0 order-1 lg:order-2 lg:sticky lg:top-24 bg-[#172124] rounded-xl border border-[#303A3D] p-4 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <div>
               <h2 className="text-sm font-bold text-[#EDEEEF] flex items-center gap-1.5">

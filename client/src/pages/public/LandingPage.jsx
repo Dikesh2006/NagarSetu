@@ -68,8 +68,10 @@ export default function LandingPage() {
   const reportCta =
     isAuthenticated && user?.role === 'citizen'
       ? '/citizen/report'
+      : isAuthenticated && user?.role === 'staff'
+      ? '/department/dashboard'
       : isAuthenticated
-      ? '/admin'
+      ? '/admin/dashboard'
       : '/login';
 
   const workflow = [
@@ -113,7 +115,7 @@ export default function LandingPage() {
                 SIH25031 • BHOPAL CIVIC TELEMETRY GRID
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-bold text-[#EDEEEF] tracking-tight leading-[1.08]">
+              <h1 className="text-[28px] sm:text-5xl lg:text-[54px] font-bold text-[#EDEEEF] tracking-tight leading-[1.12] sm:leading-[1.08]">
                 Make Your City Better.{' '}
                 <span className="text-[#23B4AC]">One Report at a Time.</span>
               </h1>
@@ -215,7 +217,7 @@ export default function LandingPage() {
               complaints={data.mapMarkers}
               showHotspots={false}
               showFloatingFilters={true}
-              heightClass="h-[400px] sm:h-[480px]"
+              heightClass="h-[300px] sm:h-[420px] lg:h-[480px]"
               detailBasePath="/issues"
             />
           </div>
@@ -333,11 +335,11 @@ export default function LandingPage() {
                   to={`/issues/${issue.complaintId}`}
                   className="block p-4 hover:bg-[#101719] transition-colors space-y-2"
                 >
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-mono text-xs font-semibold text-[#23B4AC]">
                       {issue.complaintId}
                     </span>
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
                       <PriorityBadge priority={issue.priority} />
                       <StatusBadge status={issue.status} />
                     </div>

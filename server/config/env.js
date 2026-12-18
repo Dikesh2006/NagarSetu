@@ -27,7 +27,7 @@ export const env = {
   ai: {
     provider: process.env.AI_PROVIDER || 'auto', // 'auto' | 'gemini' | 'openai' | 'mock'
     geminiApiKey: process.env.GEMINI_API_KEY || '',
-    geminiModel: process.env.GEMINI_MODEL || 'gemini-2.5-flash',
+    geminiModel: process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
     openaiApiKey: process.env.OPENAI_API_KEY || '',
     openaiModel: process.env.OPENAI_MODEL || 'gpt-4o-mini',
     timeoutMs: Number(process.env.AI_TIMEOUT_MS) || 15000,

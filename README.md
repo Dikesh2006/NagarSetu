@@ -89,9 +89,12 @@ Nagarsetu/
 │   ├── package.json
 │   └── server.js
 ├── .gitignore
+├── ARCHITECTURE.md                 # System diagrams, RBAC boundaries, and ER schema
 ├── package.json                    # Root monorepo scripts (concurrently)
 └── README.md
 ```
+
+> See [`ARCHITECTURE.md`](./ARCHITECTURE.md) for Mermaid diagrams covering the full system topology, RBAC boundaries, complaint state lifecycle, and MongoDB ER schema.
 
 ---
 
@@ -137,7 +140,7 @@ CLOUDINARY_API_SECRET=
 # Optional AI Vision API (leave empty to use clearly labelled Demo/Mock Mode)
 AI_PROVIDER=auto
 GEMINI_API_KEY=
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 OPENAI_API_KEY=
 OPENAI_MODEL=gpt-4o-mini
 AI_TIMEOUT_MS=15000
@@ -153,12 +156,12 @@ Create `client/.env` from `client/.env.example`:
 cp client/.env.example client/.env
 ```
 
-### 3. Seed Sample Bhopal Data (Optional for Local Development)
+### 3. Initialize Core Departments & Admin Setup
 Make sure `ADMIN_EMAIL` and `ADMIN_PASSWORD` are set in `server/.env`, then run:
 ```bash
 npm run seed
 ```
-This populates the 6 municipal departments, sample Bhopal officer & citizen records, and 16 realistic Bhopal civic complaints across all lifecycle stages. *(Do not run seed scripts against production databases.)*
+This initializes the 6 municipal departments (`PWD`, `SAN`, `WSD`, `ELC`, `DRN`, `PID`), default routing settings, and your `.env` Admin account cleanly without inserting demo citizen reports or dummy users. Core defaults are also bootstrapped automatically on server startup.
 
 ### 4. Start Development Servers
 ```bash

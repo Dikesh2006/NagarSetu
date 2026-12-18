@@ -63,14 +63,14 @@ export default function ProfilePage() {
       subtitle="Manage contact details, locality, and credentials"
     >
       <div className="max-w-3xl mx-auto space-y-6">
-        <div className="bg-[#172124] rounded-xl border border-[#303A3D] p-6 space-y-5">
-          <div className="flex items-center gap-4 pb-4 border-b border-[#303A3D]">
-            <div className="w-14 h-14 rounded-xl bg-[#193538] border border-[#23B4AC]/40 text-[#23B4AC] font-bold text-xl flex items-center justify-center uppercase">
+        <div className="bg-[#172124] rounded-xl border border-[#303A3D] p-4 sm:p-6 space-y-5">
+          <div className="flex items-center gap-3.5 sm:gap-4 pb-4 border-b border-[#303A3D]">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-[#193538] border border-[#23B4AC]/40 text-[#23B4AC] font-bold text-lg sm:text-xl flex items-center justify-center uppercase shrink-0">
               {user?.name?.charAt(0)}
             </div>
-            <div>
-              <h2 className="text-lg font-bold text-[#EDEEEF]">{user?.name}</h2>
-              <p className="text-xs font-mono text-[#A5A8A9]">
+            <div className="min-w-0">
+              <h2 className="text-base sm:text-lg font-bold text-[#EDEEEF] truncate">{user?.name}</h2>
+              <p className="text-xs font-mono text-[#A5A8A9] truncate">
                 {user?.email} • <span className="uppercase text-[#23B4AC]">{user?.role}</span>
               </p>
             </div>

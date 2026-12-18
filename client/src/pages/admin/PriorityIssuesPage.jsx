@@ -67,27 +67,27 @@ export default function PriorityIssuesPage() {
       subtitle="High-urgency incidents ranked by deterministic score and unassigned triage items"
     >
       <div className="space-y-5">
-        <div className="inline-flex bg-[#101719] p-1 rounded-lg border border-[#303A3D]">
+        <div className="w-full sm:w-auto grid grid-cols-2 sm:inline-flex bg-[#101719] p-1 rounded-lg border border-[#303A3D] gap-1">
           <button
             type="button"
             onClick={() => setTab('urgent')}
-            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-xs font-semibold ${
+            className={`inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 rounded-md text-xs font-semibold ${
               tab === 'urgent' ? 'bg-[#C9A146] text-[#060809]' : 'text-[#A5A8A9]'
             }`}
           >
-            <AlertTriangle className="w-3.5 h-3.5" />
-            Critical & High Priority
+            <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+            <span className="truncate">Critical & High Priority</span>
           </button>
           {isAdmin && (
             <button
               type="button"
               onClick={() => setTab('unassigned')}
-              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-xs font-semibold ${
+              className={`inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 rounded-md text-xs font-semibold ${
                 tab === 'unassigned' ? 'bg-[#23B4AC] text-[#060809]' : 'text-[#A5A8A9]'
               }`}
             >
-              <Inbox className="w-3.5 h-3.5" />
-              Unassigned Queue
+              <Inbox className="w-3.5 h-3.5 shrink-0" />
+              <span className="truncate">Unassigned Queue</span>
             </button>
           )}
         </div>
@@ -129,7 +129,7 @@ export default function PriorityIssuesPage() {
                   )}
                 </div>
 
-                <div className="flex items-center gap-2 shrink-0">
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
                   <button
                     type="button"
                     onClick={() => setSelectedComplaint(c)}

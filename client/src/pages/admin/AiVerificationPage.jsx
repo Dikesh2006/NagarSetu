@@ -145,7 +145,7 @@ export default function AiVerificationPage() {
         </div>
 
         {/* Filter Tabs */}
-        <div className="flex flex-wrap gap-1.5 bg-[#101719] p-1.5 rounded-xl border border-[#303A3D] w-fit max-w-full">
+        <div className="flex flex-wrap gap-1.5 bg-[#101719] p-1.5 rounded-xl border border-[#303A3D] w-full sm:w-fit max-w-full">
           {FILTER_TABS.map((tab) => (
             <button
               key={tab.key}
@@ -256,7 +256,7 @@ export default function AiVerificationPage() {
 
                   {/* Body Grid: AI Reason + Photo + Light Map */}
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                    <div className="lg:col-span-5 space-y-3">
+                    <div className="lg:col-span-5 min-w-0 space-y-3">
                       <div className="p-3.5 rounded-lg bg-[#101719] border border-[#303A3D] space-y-2">
                         <p className="text-[11px] font-mono uppercase text-[#23B4AC] flex items-center gap-1.5">
                           <Bot className="w-3.5 h-3.5" />
@@ -331,7 +331,7 @@ export default function AiVerificationPage() {
                     </div>
 
                     {/* Complaint Image(s) */}
-                    <div className="lg:col-span-3 space-y-2">
+                    <div className="lg:col-span-3 min-w-0 space-y-2">
                       <p className="text-[11px] font-mono uppercase text-[#A5A8A9]">
                         Captured Photo(s) ({c.images?.length || 0})
                       </p>
@@ -367,7 +367,7 @@ export default function AiVerificationPage() {
                     </div>
 
                     {/* Normal Light Map Preview */}
-                    <div className="lg:col-span-4 space-y-2">
+                    <div className="lg:col-span-4 min-w-0 space-y-2">
                       <p className="text-[11px] font-mono uppercase text-[#A5A8A9] flex items-center gap-1">
                         <MapPin className="w-3.5 h-3.5 text-[#23B4AC]" />
                         GPS Map Location ({c.location?.area})
@@ -380,7 +380,7 @@ export default function AiVerificationPage() {
                           gpsLng={coords[0]}
                           accuracy={c.location?.accuracy}
                           readOnly={true}
-                          heightClass="min-h-[200px] h-[200px]"
+                          heightClass="min-h-[220px] h-[220px] sm:min-h-[200px] sm:h-[200px]"
                         />
                       ) : (
                         <div className="h-[200px] rounded-lg border border-[#303A3D] bg-[#101719] flex items-center justify-center text-xs text-[#A5A8A9]">

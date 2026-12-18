@@ -3,6 +3,19 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'react-vendor': ['react', 'react-dom', 'react-router-dom'],
+          'charts-vendor': ['recharts'],
+          'maps-vendor': ['leaflet', 'react-leaflet'],
+          'pdf-vendor': ['jspdf', 'jspdf-autotable'],
+          'realtime-vendor': ['socket.io-client', 'axios'],
+        },
+      },
+    },
+  },
   server: {
     port: 5173,
     proxy: {

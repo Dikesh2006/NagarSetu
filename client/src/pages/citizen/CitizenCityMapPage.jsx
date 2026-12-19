@@ -3,9 +3,11 @@ import DashboardLayout from '../../components/layout/DashboardLayout';
 import CityIssueMap from '../../components/map/CityIssueMap';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 import api from '../../api/axios';
-import { CATEGORIES } from '../../utils/constants';
+import { useAuth } from '../../context/AuthContext';
+import { CATEGORIES, COMPLAINT_STATUS_OPTIONS } from '../../utils/constants';
 
 export default function CitizenCityMapPage({ adminMode = false }) {
+  const { user } = useAuth();
   const [complaints, setComplaints] = useState([]);
   const [hotspots, setHotspots] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -34,7 +36,14 @@ export default function CitizenCityMapPage({ adminMode = false }) {
   }, [loadMap]);
 
   const selectClass =
-    'px-3 py-2 rounded-lg bg-[#101719] border border-[#303A3D] text-xs text-[#EDEEEF] focus:outline-none focus:border-[#23B4AC]';
+    'w-full lg:w-auto px-3 py-2 rounded-lg bg-[#101719] border border-[#303A3D] text-xs text-[#EDEEEF] focus:outline-none focus:border-[#23B4AC]';
+
+  const detailBasePath =
+    user?.role === 'staff'
+      ? '/department/complaints'
+      : adminMode
+      ? '/admin/complaints'
+      : '/citizen/complaints';
 
   return (
     <DashboardLayout
@@ -42,8 +51,8 @@ export default function CitizenCityMapPage({ adminMode = false }) {
       subtitle="OpenStreetMap street view with GPS location, priority markers, and spatial hotspots"
     >
       <div className="space-y-4">
-        <div className="bg-[#172124] rounded-xl border border-[#303A3D] p-3.5 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2.5">
+        <div className="bg-[#172124] rounded-xl border border-[#303A3D] p-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 lg:flex lg:flex-wrap items-center gap-2.5 w-full lg:w-auto">
             <select
               value={filters.category}
               onChange={(e) => setFilters((f) => ({ ...f, category: e.target.value }))}
@@ -63,10 +72,11 @@ export default function CitizenCityMapPage({ adminMode = false }) {
               className={selectClass}
             >
               <option value="all">All Statuses</option>
-              <option value="pending">Pending</option>
-              <option value="acknowledged">Acknowledged</option>
-              <option value="in_progress">In Progress</option>
-              <option value="resolved">Resolved</option>
+              {COMPLAINT_STATUS_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
             </select>
 
             <select
@@ -82,7 +92,7 @@ export default function CitizenCityMapPage({ adminMode = false }) {
             </select>
           </div>
 
-          <label className="inline-flex items-center gap-2 text-xs font-mono text-[#C9A146] cursor-pointer">
+          <label className="inline-flex items-center gap-2 text-xs font-mono text-[#C9A146] cursor-pointer shrink-0">
             <input
               type="checkbox"
               checked={showHotspots}
@@ -102,8 +112,8 @@ export default function CitizenCityMapPage({ adminMode = false }) {
             showHotspots={showHotspots}
             showFloatingFilters={true}
             autoLocateUser={!adminMode}
-            heightClass="h-[540px] sm:h-[620px]"
-            detailBasePath={adminMode ? '/admin/complaints' : '/citizen/complaints'}
+            heightClass="h-[340px] sm:h-[520px] lg:h-[620px]"
+            detailBasePath={detailBasePath}
           />
         )}
 

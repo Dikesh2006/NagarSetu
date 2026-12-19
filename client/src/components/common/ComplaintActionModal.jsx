@@ -17,7 +17,7 @@ export default function ComplaintActionModal({
   const isAdmin = user?.role === 'admin';
 
   const [form, setForm] = useState({
-    status: 'pending',
+    status: 'submitted',
     priority: 'medium',
     departmentId: '',
     assignedStaffId: '',
@@ -33,7 +33,7 @@ export default function ComplaintActionModal({
   useEffect(() => {
     if (complaint) {
       setForm({
-        status: complaint.status || 'pending',
+        status: complaint.status || 'submitted',
         priority: complaint.priority || 'medium',
         departmentId: complaint.departmentId?._id || complaint.departmentId || '',
         assignedStaffId:
@@ -275,18 +275,18 @@ export default function ComplaintActionModal({
           />
         </div>
 
-        <div className="pt-3 border-t border-[#303A3D] flex items-center justify-end gap-3">
+        <div className="pt-3 border-t border-[#303A3D] flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-2.5 sm:gap-3">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-lg border border-[#303A3D] text-sm font-medium text-[#A5A8A9] hover:text-[#EDEEEF] hover:bg-[#101719]"
+            className="w-full sm:w-auto px-4 py-2 rounded-lg border border-[#303A3D] text-sm font-medium text-[#A5A8A9] hover:text-[#EDEEEF] hover:bg-[#101719]"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-2 px-5 py-2 rounded-lg bg-[#23B4AC] hover:bg-[#1D9B94] disabled:opacity-60 text-[#060809] text-sm font-semibold"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2 rounded-lg bg-[#23B4AC] hover:bg-[#1D9B94] disabled:opacity-60 text-[#060809] text-sm font-semibold"
           >
             <CheckCircle2 className="w-4 h-4" />
             {saving ? 'Saving Updates...' : 'Save Changes'}

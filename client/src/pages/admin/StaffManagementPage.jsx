@@ -392,18 +392,18 @@ export default function StaffManagementPage() {
             Available for auto-assignment
           </label>
 
-          <div className="pt-3 border-t border-[#303A3D] flex justify-end gap-3">
+          <div className="pt-3 border-t border-[#303A3D] flex flex-col-reverse sm:flex-row justify-end gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={() => setModalOpen(false)}
-              className="px-4 py-2 rounded-lg border border-[#303A3D] text-sm font-semibold text-[#A5A8A9]"
+              className="w-full sm:w-auto px-4 py-2 rounded-lg border border-[#303A3D] text-sm font-semibold text-[#A5A8A9]"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-2 px-5 py-2 rounded-lg bg-[#23B4AC] hover:bg-[#1D9B94] text-[#060809] text-sm font-semibold"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2 rounded-lg bg-[#23B4AC] hover:bg-[#1D9B94] text-[#060809] text-sm font-semibold"
             >
               <CheckCircle2 className="w-4 h-4" />
               {saving ? 'Saving...' : 'Save Staff'}

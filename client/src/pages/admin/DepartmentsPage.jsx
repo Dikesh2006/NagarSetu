@@ -542,14 +542,17 @@ export default function DepartmentsPage() {
         ) : (
           <div className="divide-y divide-[#303A3D]">
             {deptComplaints.map((c) => (
-              <div key={c._id} className="py-3 flex items-center justify-between gap-3">
+              <div
+                key={c._id}
+                className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3"
+              >
                 <div className="min-w-0">
                   <p className="text-xs font-mono font-bold text-[#23B4AC]">{c.complaintId}</p>
                   <p className="text-sm font-medium text-[#EDEEEF] truncate">{c.title}</p>
                   <p className="text-xs text-[#A5A8A9]">{c.location?.area}</p>
                 </div>
-                <span className="px-2.5 py-1 rounded bg-[#101719] border border-[#303A3D] text-xs font-mono uppercase text-[#EDEEEF]">
-                  {c.status.replace('_', ' ')}
+                <span className="self-start sm:self-center px-2.5 py-1 rounded bg-[#101719] border border-[#303A3D] text-xs font-mono uppercase text-[#EDEEEF] shrink-0">
+                  {c.status.replace(/_/g, ' ')}
                 </span>
               </div>
             ))}

@@ -71,7 +71,7 @@ export default function RegisterPage() {
       </div>
 
       <div className="mt-7 sm:mx-auto sm:w-full sm:max-w-lg">
-        <div className="bg-[#172124] rounded-xl border border-[#303A3D] p-6 sm:p-8 space-y-5">
+        <div className="bg-[#172124] rounded-xl border border-[#303A3D] p-5 sm:p-8 space-y-5">
           {error && (
             <div className="flex items-start gap-2.5 p-3.5 rounded-lg bg-[#2E1A1E] border border-[#F87171]/40 text-[#F87171] text-sm">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
@@ -90,7 +90,7 @@ export default function RegisterPage() {
                   required
                   value={form.name}
                   onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                  placeholder="Aarav Sharma"
+                  placeholder="Enter your full name"
                   className={inputClass}
                 />
               </div>

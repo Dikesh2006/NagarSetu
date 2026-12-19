@@ -26,27 +26,27 @@ export default function Modal({ open, onClose, title, subtitle, children, size =
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#060809]/80">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-[#060809]/80">
       <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
       <div
         className={`relative z-10 w-full ${
           sizeMap[size] || sizeMap.lg
-        } bg-[#172124] rounded-xl border border-[#303A3D] max-h-[90vh] flex flex-col`}
+        } bg-[#172124] rounded-xl border border-[#303A3D] max-h-[92vh] flex flex-col`}
       >
-        <div className="flex items-start justify-between gap-4 px-6 py-4 border-b border-[#303A3D] bg-[#101719] rounded-t-xl">
-          <div>
-            <h3 className="text-base font-semibold text-[#EDEEEF]">{title}</h3>
-            {subtitle && <p className="text-xs text-[#A5A8A9] mt-0.5">{subtitle}</p>}
+        <div className="flex items-start justify-between gap-3 px-4 sm:px-6 py-3.5 sm:py-4 border-b border-[#303A3D] bg-[#101719] rounded-t-xl">
+          <div className="min-w-0">
+            <h3 className="text-sm sm:text-base font-semibold text-[#EDEEEF] truncate">{title}</h3>
+            {subtitle && <p className="text-xs text-[#A5A8A9] mt-0.5 line-clamp-2">{subtitle}</p>}
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-[#A5A8A9] hover:text-[#EDEEEF] hover:bg-[#172124] transition-colors"
+            className="p-1.5 rounded-lg text-[#A5A8A9] hover:text-[#EDEEEF] hover:bg-[#172124] transition-colors shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
-        <div className="p-6 overflow-y-auto">{children}</div>
+        <div className="p-4 sm:p-6 overflow-y-auto">{children}</div>
       </div>
     </div>
   );

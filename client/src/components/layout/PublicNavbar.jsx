@@ -9,7 +9,12 @@ export default function PublicNavbar() {
   const { isAuthenticated, user } = useAuth();
   const navigate = useNavigate();
 
-  const dashboardPath = user?.role === 'citizen' ? '/citizen' : '/admin';
+  const dashboardPath =
+    user?.role === 'citizen'
+      ? '/citizen'
+      : user?.role === 'staff'
+      ? '/department/dashboard'
+      : '/admin/dashboard';
   const reportPath = isAuthenticated && user?.role === 'citizen' ? '/citizen/report' : '/login';
 
   const navItems = [
@@ -124,7 +129,7 @@ export default function PublicNavbar() {
       </div>
 
       {mobileOpen && (
-        <div className="lg:hidden border-t border-[#303A3D] bg-[#101719] px-4 py-4 space-y-3">
+        <div className="lg:hidden border-t border-[#303A3D] bg-[#101719] px-4 py-4 space-y-3 max-h-[calc(100vh-4rem)] overflow-y-auto">
           <div className="flex flex-col gap-1">
             {navItems.map((item) =>
               item.isHash ? (
@@ -172,6 +177,20 @@ export default function PublicNavbar() {
                   className="text-center px-4 py-2.5 rounded-lg text-sm font-medium text-[#EDEEEF] bg-[#172124] border border-[#303A3D]"
                 >
                   Register
+                </Link>
+                <Link
+                  to="/department/login"
+                  onClick={() => setMobileOpen(false)}
+                  className="text-center px-3 py-2 rounded-lg text-xs font-medium text-[#23B4AC] bg-[#172124] border border-[#303A3D]"
+                >
+                  Department Portal
+                </Link>
+                <Link
+                  to="/admin/login"
+                  onClick={() => setMobileOpen(false)}
+                  className="text-center px-3 py-2 rounded-lg text-xs font-medium text-[#C9A146] bg-[#172124] border border-[#303A3D]"
+                >
+                  Admin Portal
                 </Link>
               </div>
             )}

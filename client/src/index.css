@@ -7,12 +7,14 @@
     scroll-behavior: smooth;
     font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     color-scheme: dark;
+    overflow-x: clip;
   }
 
   body {
     background-color: #060809;
     color: #edeeef;
-    overflow-x: hidden;
+    overflow-x: clip;
+    min-width: 320px;
   }
 
   input,

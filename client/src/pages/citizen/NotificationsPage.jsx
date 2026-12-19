@@ -14,6 +14,7 @@ export default function NotificationsPage() {
   const [filter, setFilter] = useState('all');
 
   const isCitizen = user?.role === 'citizen';
+  const isDepartment = user?.role === 'staff';
   const displayed =
     filter === 'unread' ? notifications.filter((n) => !n.isRead) : notifications;
 
@@ -74,11 +75,13 @@ export default function NotificationsPage() {
                     navigate(
                       isCitizen
                         ? `/citizen/complaints/${n.complaintCode}`
+                        : isDepartment
+                        ? `/department/complaints/${n.complaintCode}`
                         : `/admin/complaints/${n.complaintCode}`
                     );
                   }
                 }}
-                className={`p-5 cursor-pointer hover:bg-[#101719] transition-colors flex items-start justify-between gap-4 ${
+                className={`p-4 sm:p-5 cursor-pointer hover:bg-[#101719] transition-colors flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4 ${
                   !n.isRead ? 'bg-[#193538]/30' : ''
                 }`}
               >

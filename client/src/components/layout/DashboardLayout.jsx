@@ -155,7 +155,7 @@ export default function DashboardLayout({ children, title, subtitle }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#060809] text-[#EDEEEF] flex">
+    <div className="min-h-screen bg-[#060809] text-[#EDEEEF] flex overflow-x-clip">
       {/* Desktop & Tablet Sidebar */}
       <aside
         className={`hidden md:flex flex-col bg-[#101719] border-r border-[#303A3D] sticky top-0 h-screen transition-all duration-200 ${
@@ -281,7 +281,7 @@ export default function DashboardLayout({ children, title, subtitle }) {
               {notifOpen && (
                 <>
                   <div className="fixed inset-0 z-20" onClick={() => setNotifOpen(false)} />
-                  <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-[#172124] rounded-xl border border-[#303A3D] z-30 overflow-hidden shadow-2xl">
+                  <div className="absolute right-0 mt-2 w-80 max-w-[calc(100vw-1.5rem)] sm:w-96 bg-[#172124] rounded-xl border border-[#303A3D] z-30 overflow-hidden shadow-2xl">
                     <div className="px-4 py-3 border-b border-[#303A3D] bg-[#101719] flex items-center justify-between">
                       <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#EDEEEF]">
                         Alerts ({unreadCount} unread)
@@ -379,7 +379,7 @@ export default function DashboardLayout({ children, title, subtitle }) {
 
       {/* Mobile Bottom Navigation for Citizen Dashboard */}
       {isCitizen && (
-        <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#101719] border-t border-[#303A3D] px-2 py-1.5 flex items-center justify-around">
+        <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#101719]/95 backdrop-blur-sm border-t border-[#303A3D] px-1 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] grid grid-cols-5 gap-0.5">
           {citizenBottomNav.map((item) => {
             const Icon = item.icon;
             return (
@@ -388,15 +388,15 @@ export default function DashboardLayout({ children, title, subtitle }) {
                 to={item.to}
                 end={item.end}
                 className={({ isActive }) =>
-                  `relative flex flex-col items-center gap-0.5 px-2.5 py-1 rounded-lg text-[11px] font-medium ${
+                  `relative flex flex-col items-center justify-center gap-0.5 px-1 py-1 rounded-lg text-[10px] font-medium min-w-0 ${
                     isActive ? 'text-[#23B4AC]' : 'text-[#A5A8A9]'
                   }`
                 }
               >
-                <Icon className="w-5 h-5" />
-                <span>{item.label}</span>
+                <Icon className="w-5 h-5 shrink-0" />
+                <span className="truncate max-w-full">{item.label}</span>
                 {item.badge > 0 && (
-                  <span className="absolute top-0.5 right-2 w-2 h-2 rounded-full bg-[#C9A146]" />
+                  <span className="absolute top-0.5 right-2.5 w-2 h-2 rounded-full bg-[#C9A146]" />
                 )}
               </NavLink>
             );

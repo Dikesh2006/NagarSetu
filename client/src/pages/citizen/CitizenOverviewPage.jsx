@@ -70,7 +70,7 @@ export default function CitizenOverviewPage() {
       <div className="space-y-6">
         {/* Welcome & Report New Issue Hero Strip (Asymmetrical 8/4) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-          <div className="lg:col-span-8 bg-[#172124] rounded-xl border border-[#303A3D] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <div className="lg:col-span-8 min-w-0 bg-[#172124] rounded-xl border border-[#303A3D] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
             <div className="space-y-2">
               <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#193538] border border-[#23B4AC]/35 text-[11px] font-mono text-[#23B4AC]">
                 CITIZEN TELEMETRY • {user?.ward || 'BHOPAL'}
@@ -92,7 +92,7 @@ export default function CitizenOverviewPage() {
             </Link>
           </div>
 
-          <div className="lg:col-span-4 bg-[#101719] rounded-xl border border-[#303A3D] p-5 flex flex-col justify-between">
+          <div className="lg:col-span-4 min-w-0 bg-[#101719] rounded-xl border border-[#303A3D] p-5 flex flex-col justify-between">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-mono uppercase tracking-wider text-[#A5A8A9]">
                 Your Impact Summary
@@ -130,7 +130,7 @@ export default function CitizenOverviewPage() {
 
         {/* Asymmetrical Main Grid: My Complaints Feed (5 cols) + Live City Issue Map (7 cols) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-5 bg-[#172124] rounded-xl border border-[#303A3D] flex flex-col overflow-hidden">
+          <div className="lg:col-span-5 min-w-0 bg-[#172124] rounded-xl border border-[#303A3D] flex flex-col overflow-hidden">
             <div className="px-5 py-4 border-b border-[#303A3D] bg-[#101719] flex items-center justify-between">
               <div>
                 <h3 className="text-sm font-bold text-[#EDEEEF]">My Complaints & Status</h3>
@@ -170,11 +170,11 @@ export default function CitizenOverviewPage() {
                     to={`/citizen/complaints/${c.complaintId}`}
                     className="block px-5 py-3.5 hover:bg-[#101719] transition-colors space-y-2"
                   >
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="font-mono text-xs font-semibold text-[#23B4AC]">
                         {c.complaintId}
                       </span>
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
                         <PriorityBadge priority={c.priority} />
                         <StatusBadge status={c.status} />
                       </div>
@@ -210,8 +210,8 @@ export default function CitizenOverviewPage() {
           </div>
 
           {/* City Issue Map 7 cols */}
-          <div className="lg:col-span-7 bg-[#172124] rounded-xl border border-[#303A3D] p-4 space-y-3">
-            <div className="flex items-center justify-between">
+          <div className="lg:col-span-7 min-w-0 bg-[#172124] rounded-xl border border-[#303A3D] p-4 space-y-3">
+            <div className="flex items-center justify-between gap-2">
               <div>
                 <h3 className="text-sm font-bold text-[#EDEEEF]">Bhopal City Issue Map</h3>
                 <p className="text-xs text-[#A5A8A9]">
@@ -220,7 +220,7 @@ export default function CitizenOverviewPage() {
               </div>
               <Link
                 to="/citizen/map"
-                className="text-xs font-mono text-[#23B4AC] hover:underline inline-flex items-center gap-1"
+                className="text-xs font-mono text-[#23B4AC] hover:underline inline-flex items-center gap-1 shrink-0"
               >
                 FULL MAP <ArrowRight className="w-3.5 h-3.5" />
               </Link>
@@ -229,7 +229,7 @@ export default function CitizenOverviewPage() {
               complaints={mapMarkers}
               showHotspots={false}
               showFloatingFilters={true}
-              heightClass="h-[380px] lg:h-[430px]"
+              heightClass="h-[300px] sm:h-[380px] lg:h-[430px]"
               detailBasePath="/citizen/complaints"
             />
           </div>

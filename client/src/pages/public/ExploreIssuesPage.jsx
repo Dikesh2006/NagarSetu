@@ -9,7 +9,7 @@ import PriorityBadge from '../../components/common/PriorityBadge';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 import EmptyState from '../../components/common/EmptyState';
 import api from '../../api/axios';
-import { CATEGORIES, BHOPAL_AREAS, formatDate } from '../../utils/constants';
+import { CATEGORIES, BHOPAL_AREAS, COMPLAINT_STATUS_OPTIONS, formatDate } from '../../utils/constants';
 
 export default function ExploreIssuesPage({ embedded = false, detailBasePath = '/issues' }) {
   const [searchParams] = useSearchParams();
@@ -67,11 +67,11 @@ export default function ExploreIssuesPage({ embedded = false, detailBasePath = '
           </p>
         </div>
 
-        <div className="inline-flex items-center bg-[#101719] border border-[#303A3D] rounded-lg p-1 self-start">
+        <div className="w-full sm:w-auto grid grid-cols-3 sm:inline-flex items-center bg-[#101719] border border-[#303A3D] rounded-lg p-1 self-start">
           <button
             type="button"
             onClick={() => setViewMode('split')}
-            className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors ${
+            className={`px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold text-center transition-colors ${
               viewMode === 'split'
                 ? 'bg-[#23B4AC] text-[#060809]'
                 : 'text-[#A5A8A9] hover:text-[#EDEEEF]'
@@ -82,7 +82,7 @@ export default function ExploreIssuesPage({ embedded = false, detailBasePath = '
           <button
             type="button"
             onClick={() => setViewMode('map')}
-            className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors ${
+            className={`inline-flex items-center justify-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold transition-colors ${
               viewMode === 'map'
                 ? 'bg-[#23B4AC] text-[#060809]'
                 : 'text-[#A5A8A9] hover:text-[#EDEEEF]'
@@ -94,7 +94,7 @@ export default function ExploreIssuesPage({ embedded = false, detailBasePath = '
           <button
             type="button"
             onClick={() => setViewMode('grid')}
-            className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors ${
+            className={`inline-flex items-center justify-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-md text-xs font-semibold transition-colors ${
               viewMode === 'grid'
                 ? 'bg-[#23B4AC] text-[#060809]'
                 : 'text-[#A5A8A9] hover:text-[#EDEEEF]'
@@ -138,10 +138,11 @@ export default function ExploreIssuesPage({ embedded = false, detailBasePath = '
           className={inputClass}
         >
           <option value="all">All Statuses</option>
-          <option value="pending">Pending</option>
-          <option value="acknowledged">Acknowledged</option>
-          <option value="in_progress">In Progress</option>
-          <option value="resolved">Resolved</option>
+          {COMPLAINT_STATUS_OPTIONS.map((opt) => (
+            <option key={opt.value} value={opt.value}>
+              {opt.label}
+            </option>
+          ))}
         </select>
 
         <select

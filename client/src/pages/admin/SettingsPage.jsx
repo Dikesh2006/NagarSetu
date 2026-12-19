@@ -58,14 +58,14 @@ export default function SettingsPage() {
             </div>
           )}
 
-          <div className="bg-[#172124] rounded-xl border border-[#303A3D] p-6 space-y-5">
+          <div className="bg-[#172124] rounded-xl border border-[#303A3D] p-4 sm:p-6 space-y-5">
             <div className="flex items-center gap-2 text-[#EDEEEF]">
-              <Sliders className="w-5 h-5 text-[#23B4AC]" />
+              <Sliders className="w-5 h-5 text-[#23B4AC] shrink-0" />
               <h2 className="text-base font-bold">Smart Routing & Deduplication Rules</h2>
             </div>
 
-            <label className="flex items-center justify-between p-4 rounded-xl bg-[#101719] border border-[#303A3D] cursor-pointer">
-              <div>
+            <label className="flex items-center justify-between gap-4 p-4 rounded-xl bg-[#101719] border border-[#303A3D] cursor-pointer">
+              <div className="min-w-0">
                 <p className="text-sm font-semibold text-[#EDEEEF]">
                   Enable Automated Complaint Routing Engine
                 </p>
@@ -80,7 +80,7 @@ export default function SettingsPage() {
                 onChange={(e) =>
                   setSettings((s) => ({ ...s, autoRoutingEnabled: e.target.checked }))
                 }
-                className="w-5 h-5 rounded accent-[#23B4AC]"
+                className="w-5 h-5 rounded accent-[#23B4AC] shrink-0"
               />
             </label>
 

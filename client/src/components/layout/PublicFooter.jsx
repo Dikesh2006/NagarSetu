@@ -31,7 +31,17 @@ export default function PublicFooter() {
               </li>
               <li>
                 <Link to="/login" className="hover:text-[#23B4AC] transition-colors">
-                  Operations & Citizen Login
+                  Citizen Sign In
+                </Link>
+              </li>
+              <li>
+                <Link to="/department/login" className="hover:text-[#23B4AC] transition-colors">
+                  Department Portal
+                </Link>
+              </li>
+              <li>
+                <Link to="/admin/login" className="hover:text-[#23B4AC] transition-colors">
+                  Admin Command Portal
                 </Link>
               </li>
               <li>

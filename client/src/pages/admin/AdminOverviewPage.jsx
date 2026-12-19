@@ -162,7 +162,7 @@ export default function AdminOverviewPage() {
 
           {/* ASYMMETRICAL HERO GRID: Varied Telemetry Modules (4 cols) + Central Map (8 cols) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div className="lg:col-span-4 flex flex-col gap-4">
+            <div className="lg:col-span-4 min-w-0 flex flex-col gap-4">
               <div className="bg-[#172124] rounded-xl border border-[#303A3D] p-5 space-y-4">
                 <div className="flex items-start justify-between">
                   <div>
@@ -247,7 +247,7 @@ export default function AdminOverviewPage() {
             </div>
 
             {/* Right Central Interactive City Map */}
-            <div className="lg:col-span-8 bg-[#101719] rounded-xl border border-[#303A3D] p-3.5 flex flex-col gap-3">
+            <div className="lg:col-span-8 min-w-0 bg-[#101719] rounded-xl border border-[#303A3D] p-3.5 flex flex-col gap-3">
               <div className="flex flex-wrap items-center justify-between gap-2 px-1">
                 <div className="flex items-center gap-2">
                   <Activity className="w-4 h-4 text-[#23B4AC]" />
@@ -267,7 +267,7 @@ export default function AdminOverviewPage() {
                 hotspots={mapData.hotspots}
                 showHotspots={true}
                 showFloatingFilters={true}
-                heightClass="h-[420px] lg:h-[490px]"
+                heightClass="h-[320px] sm:h-[420px] lg:h-[490px]"
                 detailBasePath="/admin/complaints"
               />
             </div>
@@ -275,7 +275,7 @@ export default function AdminOverviewPage() {
 
           {/* ASYMMETRICAL CHARTS ROW */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div className="lg:col-span-7 bg-[#172124] rounded-xl border border-[#303A3D] p-5">
+            <div className="lg:col-span-7 min-w-0 bg-[#172124] rounded-xl border border-[#303A3D] p-4 sm:p-5">
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <h3 className="text-sm font-bold text-[#EDEEEF]">Issue Trends</h3>
@@ -312,7 +312,7 @@ export default function AdminOverviewPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 bg-[#172124] rounded-xl border border-[#303A3D] p-5">
+            <div className="lg:col-span-5 min-w-0 bg-[#172124] rounded-xl border border-[#303A3D] p-4 sm:p-5">
               <div className="mb-4">
                 <h3 className="text-sm font-bold text-[#EDEEEF]">Category Distribution</h3>
                 <p className="text-xs text-[#A5A8A9]">Total vs resolved across municipal sectors</p>
@@ -339,7 +339,7 @@ export default function AdminOverviewPage() {
 
           {/* DEPARTMENT PERFORMANCE + RECENT ISSUE ACTIVITY */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div className="lg:col-span-5 bg-[#172124] rounded-xl border border-[#303A3D] p-5 space-y-4">
+            <div className="lg:col-span-5 min-w-0 bg-[#172124] rounded-xl border border-[#303A3D] p-4 sm:p-5 space-y-4">
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="text-sm font-bold text-[#EDEEEF]">Department Performance</h3>
@@ -376,21 +376,21 @@ export default function AdminOverviewPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-7 bg-[#172124] rounded-xl border border-[#303A3D] overflow-hidden flex flex-col">
-              <div className="px-5 py-4 bg-[#101719] border-b border-[#303A3D] flex items-center justify-between">
+            <div className="lg:col-span-7 min-w-0 bg-[#172124] rounded-xl border border-[#303A3D] overflow-hidden flex flex-col">
+              <div className="px-4 sm:px-5 py-4 bg-[#101719] border-b border-[#303A3D] flex items-center justify-between">
                 <div>
                   <h3 className="text-sm font-bold text-[#EDEEEF]">Recent Issue Activity</h3>
                   <p className="text-xs text-[#A5A8A9]">Latest reports dispatched into the grid</p>
                 </div>
                 <Link
                   to="/admin/complaints"
-                  className="text-xs font-mono text-[#23B4AC] hover:underline"
+                  className="text-xs font-mono text-[#23B4AC] hover:underline shrink-0"
                 >
                   VIEW ALL →
                 </Link>
               </div>
 
-              <div className="overflow-x-auto flex-1">
+              <div className="hidden md:block overflow-x-auto flex-1">
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr className="border-b border-[#303A3D] text-[10px] font-mono uppercase tracking-wider text-[#A5A8A9]">
@@ -436,6 +436,37 @@ export default function AdminOverviewPage() {
                     ))}
                   </tbody>
                 </table>
+              </div>
+
+              <div className="md:hidden divide-y divide-[#303A3D]/60">
+                {recentComplaints.map((c) => (
+                  <div key={c._id} className="p-4 space-y-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <Link
+                        to={`/admin/complaints/${c.complaintId}`}
+                        className="font-mono text-xs font-bold text-[#23B4AC]"
+                      >
+                        {c.complaintId}
+                      </Link>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <AiStatusBadge status={c.aiVerification?.status} />
+                        <PriorityBadge priority={c.priority} />
+                      </div>
+                    </div>
+                    <p className="text-xs font-semibold text-[#EDEEEF] line-clamp-1">{c.title}</p>
+                    <div className="flex items-center justify-between gap-2">
+                      <StatusBadge status={c.status} />
+                      <button
+                        type="button"
+                        onClick={() => setSelectedComplaint(c)}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-[#101719] border border-[#303A3D] text-[#EDEEEF] text-[11px] font-mono"
+                      >
+                        <SlidersHorizontal className="w-3 h-3 text-[#23B4AC]" />
+                        Manage
+                      </button>
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
           </div>

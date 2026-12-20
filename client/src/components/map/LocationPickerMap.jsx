@@ -200,7 +200,7 @@ export default function LocationPickerMap({
       </MapContainer>
 
       {/* Compact Light Map Legend */}
-      <div className="absolute bottom-3 left-3 z-[30] bg-white/95 border border-slate-300 rounded-lg px-3 py-1.5 shadow-sm flex flex-wrap items-center gap-3 text-[11px] font-medium text-slate-800">
+      <div className="absolute bottom-6 sm:bottom-3 left-2 sm:left-3 z-[30] max-w-[calc(100%-1rem)] bg-white/95 border border-slate-300 rounded-lg px-2.5 py-1 sm:px-3 sm:py-1.5 shadow-sm flex flex-wrap items-center gap-x-2.5 gap-y-1 sm:gap-3 text-[10px] sm:text-[11px] font-medium text-slate-800">
         <span className="inline-flex items-center gap-1.5">
           <span className="w-3 h-3 rounded-full bg-blue-600 border-2 border-white shadow-xs" />
           Current GPS

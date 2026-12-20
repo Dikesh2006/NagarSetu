@@ -5,9 +5,9 @@ export default function Logo({ to = '/', size = 'md' }) {
   const textSize = size === 'sm' ? 'text-base' : 'text-lg';
 
   return (
-    <Link to={to} className="inline-flex items-center gap-2.5 group focus:outline-none">
+    <Link to={to} className="inline-flex items-center gap-2.5 group focus:outline-none shrink-0">
       <div
-        className={`${iconSize} rounded-xl bg-[#172124] border border-[#303A3D] group-hover:border-[#23B4AC] flex items-center justify-center transition-colors`}
+        className={`${iconSize} rounded-xl bg-[#172124] border border-[#303A3D] group-hover:border-[#23B4AC] flex items-center justify-center transition-colors shrink-0`}
       >
         <svg
           viewBox="0 0 24 24"
